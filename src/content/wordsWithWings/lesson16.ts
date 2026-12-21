@@ -71,6 +71,9 @@ const VERSES: Verse[] = [
   },
 ];
 
+/** Verses 7 to 9 of the Easter song, two lines of gabc each. */
+export const HAEC_DIES_7_TO_9 = VERSES.map((v) => haecDiesVerse(v.first, v.second));
+
 const verseExercises = (v: Verse): Exercise[] => {
   const [line1, line2] = haecDiesVerse(v.first, v.second);
   const together = `${(`(c3) ${v.first}`).replace(/\(d::\)$/, '(d)')}(z) ${v.second.replace(/\(h::\)$/, '(h)')}`;
@@ -165,7 +168,7 @@ I am going to change something. Do you see the difference? The small third note 
       title: 'The whole Easter song',
       kind: 'read',
       instructions: `
-At Easter we will sing the entire Easter song, Alleluia haec dies (workbook, pages 37 to 39). A soloist or a group of soloists can sing the verses, and everyone sings the Alleluias. Or a different soloist or group can sing each new verse.
+At Easter we will sing the entire Easter song, Alleluia haec dies. You will find all nine verses in one score under Repertoire, on the home page. A soloist or a group of soloists can sing the verses, and everyone sings the Alleluias. Or a different soloist or group can sing each new verse.
 
 You have homework again: write the note names (letters) under the notes of the melody on page 40 of your workbook. You will meet that melody next time.`,
       source: `${workbook}, pp. 37-40; ${instructor}, Lesson 16, p. 52-56`,

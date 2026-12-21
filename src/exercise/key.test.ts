@@ -9,7 +9,7 @@ describe('the book key tag', () => {
   });
 
   it('reads te as the flatted ti', () => {
-    expect(parseKey('te=c')).toEqual({ syllable: 'ti', pitchClass: 1 });
+    expect(parseKey('te=c')).toEqual({ syllable: 'te', pitchClass: 0 });
   });
 
   it('takes the first of several alternatives', () => {

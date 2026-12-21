@@ -28,21 +28,25 @@ const MELODIES: Phrase[] = [
     intro: `
 In previous lessons we saw groups of two notes. Now we will learn groups of three notes. Look at melody 1 on page 24 of your workbook. The clef has a new look: this is the fa clef. What is the name of the first note? Re. In Gregorian chant it is the first of all notes.
 
-Each group goes up on the middle note, and comes back down. Sing it with "nu", and take a short pause at each bar. Then try it again, singing all the notes smoothly together.`,
+Each group goes up on the middle note, and comes back down. Sing it with "nu", and take a short pause at each bar. Then try it again, singing all the notes smoothly together. Trace each group in the air like this, and sing as you draw:
+
+{{trace: torculus}}`,
   },
   {
     n: 2,
     recording: 40,
     gabc: '(f3) Nu(fgf) nu(ghg) nu(hih) nu(ghg) nu(f)',
     intro: `
-Now sing this in one long breath. Trace each of the groups in the air as you sing (workbook, page 24).`,
+Now sing this in one long breath. Trace each of the groups in the air as you sing.`,
   },
   {
     n: 3,
     recording: 41,
     gabc: '(f3) Nu(fef;) nu(gfg;) nu(hgh;) nu(gfg;) nu(fef)',
     intro: `
-There are also groups of three notes that do the opposite: they go down on the middle note. They have their own look. Sing after me. Trace them in the air like this: a short line down, then up (workbook, page 24).`,
+There are also groups of three notes that do the opposite: they go down on the middle note. They have their own look. Sing after me. You can trace them in the air like this:
+
+{{trace: porrectus}}`,
   },
   {
     n: 4,

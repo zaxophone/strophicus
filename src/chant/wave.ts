@@ -63,7 +63,12 @@ export function wavePath(points: WavePoint[], reach: number, lead: number): stri
       const R1 = { x: p.x - r * 0.5, y: p.y + r * 0.82 };
       const R2 = { x: p.x - r * 0.96, y: p.y - r * 0.05 };
       const g = r * 0.16;
-      if (i > 0) {
+      const before = points[i - 1];
+      if (before?.at === 'below' && before.y + reach >= p.y + r * 0.8) {
+        // from the trough of a thesis just before, the line stays low and comes in under the note
+        // (workbook p. 9, melody 4), however close the two notes stand
+        knots.push({ x: Math.max(R1.x, before.x + (p.x - before.x) * 0.4), y: Math.max(R1.y + g, p.y + reach * 0.98) });
+      } else if (i > 0) {
         // coming down the left side of the C almost vertically, then under it
         knots.push(
           { x: R2.x - r * 0.75, y: R2.y - r * 0.95 },

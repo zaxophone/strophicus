@@ -2,7 +2,7 @@ import { exercise, Exercise, Lesson } from '../../exercise/exercise';
 
 // Lesson 6, "The Singer With Wings": seven short melody fragments sung with a
 // hand movement that follows the melody. The workbook draws a wavy line over
-// each staff for the movement; the app shows the notes only. All notes are
+// each staff for the movement, encoded here as each fragment's `line`. All notes are
 // single puncta. Every staff's clef line and key tag were checked against the
 // solfege the instructor gives (for example melody 1: sol sol la sol).
 const workbook = "Words with Wings Children's Workbook";
@@ -62,6 +62,18 @@ export function fragmentExercise(f: Fragment, lesson: number, instructions: stri
     instructions,
     source: `${workbook}, p. ${f.page}; ${instructor}, Lesson 6, p. ${f.n <= 2 ? 15 : f.n <= 5 ? 16 : 17}`,
   });
+}
+
+/**
+ * A melody sung with movement at the start or the end of a later lesson. The instructor
+ * edition prints it there again, with a choice of starting pitches.
+ */
+export function movement(
+  n: number,
+  { id, title, key, instructions, source }: { id: string; title: string; key: string; instructions: string; source: string },
+): Exercise {
+  const f = FRAGMENTS[n - 1];
+  return exercise({ id, recording: 11 + n, title, key, gabc: f.gabc, gestures: f.line, instructions, source });
 }
 
 const first = `

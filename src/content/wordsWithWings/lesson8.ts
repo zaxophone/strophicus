@@ -1,4 +1,5 @@
 import { exercise, Exercise, Lesson } from '../../exercise/exercise';
+import { movement } from './lesson6';
 import { PUER_NATUS, PUER_NATUS_HOMEWORK, PUER_NATUS_KEY } from './puerNatus';
 
 // Lesson 8, "A Child Is Born": the Christmas chant Puer natus in Bethlehem
@@ -80,6 +81,16 @@ export const LESSON_8: Lesson = {
   title: 'A Child Is Born',
   summary: 'Sing the Christmas chant Puer natus in Bethlehem, and meet the flat sign.',
   exercises: [
+    movement(1, {
+      id: 'wow-8-move-start',
+      title: 'Singing and movement: Alleluia',
+      key: 'sol=g/g-sharp/a',
+      instructions: `
+We begin this lesson with singing and movement. Stand up!
+
+First sing it on "nu", then with the names of the notes: sol, sol, la, sol. Then sing the words, and let your hand follow the line in the air.`,
+      source: `${instructor}, Lesson 8, p. 20`,
+    }),
     exercise({
       id: 'wow-8-text',
       recording: 19,
@@ -120,5 +131,15 @@ When the flat sign stands in front of a note, that note is lowered a little. Ins
     singLine(LINES[2]),
     singLine(LINES[3]),
     ...PUER_NATUS_HOMEWORK.map((gabc, i) => nameStaff(i + 1, gabc)),
+    movement(2, {
+      id: 'wow-8-move-end',
+      title: 'Singing and movement: Joseph fili David',
+      key: 'sol=e/f/f-sharp',
+      instructions: `
+We end as we began, singing and moving. Stand up!
+
+First sing it on "nu", then with the names of the notes: sol, sol, sol, ti, do, re. Then sing the words, and let your hand follow the line in the air.`,
+      source: `${instructor}, Lesson 8, p. 23`,
+    }),
   ],
 };

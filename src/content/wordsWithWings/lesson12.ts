@@ -1,5 +1,5 @@
 import { exercise, Lesson } from '../../exercise/exercise';
-import { GLORIA, KYRIE, MELODIES } from './lesson11';
+import { GLORIA, GLORIA_LINE, KYRIE, MELODIES } from './lesson11';
 
 // Lesson 12, "The Ten-Stringed Lute": a second Latin sentence, "In psaltério
 // decachórdo psallam tibi", sung on one note and then with a descent and groups of
@@ -31,7 +31,7 @@ const SENTENCES: { n: number; gabc: string; intro: string }[] = [
     n: 3,
     gabc: psalterio(['h', 'g', 'h', 'gf']),
     intro:
-      'Now let us add an accent to the word "tibi", but one that goes up. By going down on "psallam", the melody can rise again on "tibi". After "tibi" it descends again, so that it ends on the right note. The last syllable has a group of two notes, going down: sing them smoothly together (legato).',
+      'Now let us add an accent to the word "tibi", but one that goes up. By going down on "psallam", the melody can rise again on "tibi". After "tibi" it descends again, so that it ends on the right note. The last syllable has a group of two notes, going down: sing them smoothly together (legato). You can draw this line:\n\n{{trace: clivis}}',
   },
   {
     n: 4,
@@ -101,7 +101,7 @@ It can be translated as: "I will sing for you on the ten-stringed lute."`,
       recording: 38,
       title: 'Both sentences',
       key: 'fa=f',
-      gabc: '(c4) De(f)us,(gh) cán(h)ti(h)cum(h) no(h)vum(h) can(h)tá(ixi)bo(h) ti(g)bi:(h:)(z) in(h) psal(h)té(h)ri(h)o(h) de(h)ca(h)cór(h)do(h) psal(g)lam(f) ti(gh)bi.(gf)',
+      gabc: '(c4) De(f)us,(gh) cán(h)ti(h)cum(h) no(h)vum(h) can(h)tá(ixi)bo(h) ti(g)bi:*(h:)(z) in(h) psal(h)té(h)ri(h)o(h) de(h)ca(h)cór(h)do(h) psal(g)lam(f) ti(gh)bi.(gf)',
       instructions: `
 Now sing both sentences, one after the other. At the asterisk (*) after "tibi", wait and take a quiet breath before beginning the second half.
 
@@ -114,6 +114,7 @@ Do you see the half of a note at the end of the first line? It is standing guard
       title: 'Et in terra pax',
       key: 'mi=f-sharp/g/g-sharp',
       gabc: GLORIA,
+      gestures: GLORIA_LINE,
       instructions: `
 We end the lesson as we did the last one, with "Et in terra pax hominibus bonae voluntatis". I wonder whether you wrote the correct note names at home (workbook, page 21). They are: mi, sol, la, la, sol, la, ti, la, la, then la, la, sol, la, sol, mi.
 

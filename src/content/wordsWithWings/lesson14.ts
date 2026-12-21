@@ -136,6 +136,9 @@ The second line: the end of the passage, and then two Alleluias. Look at the lit
   }),
 ];
 
+/** Verses 1 to 3 of the Easter song, two lines of gabc each. */
+export const HAEC_DIES_1_TO_3 = PASSAGES.map((p) => [p.line1, p.line2]);
+
 /** The three short phrases of the puzzler on workbook p. 26, sung "on nu", in some order. */
 const PUZZLE: { n: number; recording: number; gabc: string }[] = [
   { n: 1, recording: 48, gabc: '(c3) (h) (h) (iji) (h)' },

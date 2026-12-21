@@ -6,7 +6,7 @@ import { SOLFEGE, semitonesAtDegree } from '../chant/chant';
  * says where to start if they want a reference.
  */
 export interface ExerciseKey {
-  /** Which note of the scale is pinned, such as "do" or "sol". */
+  /** Which note of the scale is pinned, such as "do" or "sol", or "te" (ti flatted). */
   syllable: string;
   /** Pitch class of the pinned note, 0 = C. */
   pitchClass: number;
@@ -23,11 +23,9 @@ export function parseKey(text: string): ExerciseKey {
   const match = /^\s*(do|re|mi|fa|sol|la|ti|te)\s*=\s*([a-g])(?:-(sharp|flat))?\s*(?:\/.*)?$/i.exec(text);
   if (!match) throw new Error(`Unreadable key: "${text}"`);
   const shift = match[3] === 'sharp' ? 1 : match[3] === 'flat' ? -1 : 0;
-  // "te" is ti lowered a semitone, so te on c means ti is a semitone above c
-  const te = match[1].toLowerCase() === 'te';
   return {
-    syllable: te ? 'ti' : match[1].toLowerCase(),
-    pitchClass: (LETTERS[match[2].toLowerCase()] + shift + (te ? 1 : 0) + 12) % 12,
+    syllable: match[1].toLowerCase(),
+    pitchClass: (LETTERS[match[2].toLowerCase()] + shift + 12) % 12,
   };
 }
 
@@ -36,7 +34,9 @@ const DO_LOW = 57;
 
 /** MIDI note for do in this key, within the octave above A3. */
 export function keyTonic(key: ExerciseKey): number {
-  const above = semitonesAtDegree(SOLFEGE.indexOf(key.syllable));
+  // te is ti lowered a semitone
+  const te = key.syllable === 'te';
+  const above = semitonesAtDegree(SOLFEGE.indexOf(te ? 'ti' : key.syllable)) - (te ? 1 : 0);
   const doClass = (((key.pitchClass - above) % 12) + 12) % 12;
   return DO_LOW + ((doClass - DO_LOW) % 12 + 12) % 12;
 }

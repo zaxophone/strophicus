@@ -1,5 +1,6 @@
 import { exercise, Lesson } from '../../exercise/exercise';
 import { joinGabc, withoutText } from '../../chant/gabc';
+import { movement } from './lesson6';
 import { PUER_NATUS, PUER_NATUS_KEY } from './puerNatus';
 
 // Lesson 10, "Practice Makes Perfect": Puer natus in Bethlehem sung from the
@@ -98,7 +99,7 @@ Sing the ${HALF_NAMES[half]} of the song with the names of the notes. Take a bre
         source: `${workbook}, p. 15; ${instructor}, Lesson 10, p. 27`,
       }),
     ),
-    ...[1, 2, 3].flatMap((verse) =>
+    ...[1, 2, 3, 4, 5, 6, 7].flatMap((verse) =>
       [0, 1].map((half) =>
         exercise({
           id: `wow-10-verse-${verse}-${half + 1}`,
@@ -114,5 +115,15 @@ Sing the ${HALF_NAMES[half]} of verse ${verse} of Puer natus in Bethlehem. Take 
         }),
       ),
     ),
+    movement(5, {
+      id: 'wow-10-move-end',
+      title: 'Singing and movement: Benedictus es',
+      key: 'fa=a/b-flat/b',
+      instructions: `
+Let us end today's lesson with singing and movement. Stand up!
+
+First sing it on "nu", then with the names of the notes: fa, mi, fa, mi, re. Then sing the words, and let your hand follow the line in the air.`,
+      source: `${instructor}, Lesson 10, p. 28`,
+    }),
   ],
 };

@@ -87,7 +87,7 @@ Press Hear the choir. I will sing it now. You sing the Alleluia.`,
         instructions: `
 ${
   i === 0
-    ? 'The first line of Regina caeli. Remember: a flat sign holds until the next bar, so every "i" after it is te, until a bar comes.'
+    ? 'The first line of Regina caeli. Remember: a flat sign holds until the next bar, so every ti after it is sung te, until a bar comes.'
     : i === 1
       ? 'The second line. The small tick above the staff is a short pause, with no breath.'
       : 'The last line. Do you see the two notes on "lú"? Hold them together as one long note.'

@@ -62,6 +62,9 @@ const VERSES: Verse[] = [
   },
 ];
 
+/** Verses 4 to 6 of the Easter song, two lines of gabc each. */
+export const HAEC_DIES_4_TO_6 = VERSES.map((v) => haecDiesVerse(v.first, v.second));
+
 /** Fiat voluntas tua, the first thing the lesson sings (and the homework answer of Lesson 14). */
 const FIAT = '(c3) Fi(hih)at(hgh) vo(f)lún(ghf)tas(g) tu(e)a.(e)';
 

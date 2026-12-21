@@ -1,5 +1,6 @@
 import { exercise, Exercise, Lesson } from '../../exercise/exercise';
 import { withoutText } from '../../chant/gabc';
+import { movement } from './lesson6';
 import { PUER_NATUS, PUER_NATUS_KEY } from './puerNatus';
 
 // Lesson 9, "It Came to Pass": Puer natus in Bethlehem again. The song is first
@@ -49,6 +50,16 @@ export const LESSON_9: Lesson = {
   title: 'It Came to Pass',
   summary: 'Sing Puer natus with the note names, then learn its second and third verses.',
   exercises: [
+    movement(1, {
+      id: 'wow-9-move-start',
+      title: 'Singing and movement: Alleluia',
+      key: 'sol=g/g-sharp/a',
+      instructions: `
+Let us begin with singing and movement. Stand up!
+
+First sing it on "nu", then with the names of the notes: sol, sol, la, sol. Then sing the words, and let your hand follow the line in the air.`,
+      source: `${instructor}, Lesson 9, p. 24`,
+    }),
     ...[0, 1, 2, 3].map(withNames),
     exercise({
       id: 'wow-9-v2-text',
@@ -98,6 +109,16 @@ Now listen to a recording of the verses, following along on page 19 of your work
 
 Next time you will sing the whole song through.`,
       source: `${workbook}, p. 19; ${instructor}, Lesson 9, p. 25-26`,
+    }),
+    movement(2, {
+      id: 'wow-9-move-end',
+      title: 'Singing and movement: Joseph fili David',
+      key: 'sol=e/f/f-sharp',
+      instructions: `
+Let us end today's lesson with some singing and movement. Stand up!
+
+First sing it on "nu", then with the names of the notes: sol, sol, sol, ti, do, re. Then sing the words, and let your hand follow the line in the air.`,
+      source: `${instructor}, Lesson 9, p. 26`,
     }),
   ],
 };

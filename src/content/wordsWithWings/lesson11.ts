@@ -1,5 +1,6 @@
 import { exercise, Lesson } from '../../exercise/exercise';
 import { withoutText } from '../../chant/gabc';
+import { FRAGMENTS } from './lesson6';
 
 // Lesson 11, "A New Song": a Latin sentence (Psalm 144:9a) sung six ways, first all
 // on one note (psalmody), then lifted on the accented syllable of "cantábo", and
@@ -79,11 +80,19 @@ Or a little lower still: the first note is now fa.`,
     intro: `
 There is quite a leap at the word "Deus". Maybe we can close the gap a bit? The syllable "us" is now sung on a group of two notes. Arrive on the lower note first and then move upward, tying the notes smoothly together when you sing.
 
-Sing it while you trace this figure in the air (workbook page 21). What you are singing should sound just like what you are drawing.`,
+Sing it while you trace this figure in the air:
+
+{{trace: pes}}
+
+What you are singing should sound just like what you are drawing.`,
   },
 ];
 
-export const GLORIA = '(c4) Et(e) in(g) ter(h)ra(h) pax(g) ho(h)mi(i)ni(h)bus(h,) bo(h)nae(h) vo(g)lun(hh)tá(g)tis(e)';
+/** The hand's line over the Kyrie and the Gloria, the same as in Lesson 6. */
+export const KYRIE_LINE = FRAGMENTS[3].line;
+export const GLORIA_LINE = FRAGMENTS[6].line;
+
+export const GLORIA = '(c4) Et(e) in(g) ter(h)ra(h) pax(g) ho(h)mi(i)ni(h)bus(h,) bo(h)nae(h) vo(g)lun(h)tá(g)tis(e)';
 
 export const LESSON_11: Lesson = {
   id: 'wow-11',
@@ -97,6 +106,7 @@ export const LESSON_11: Lesson = {
       title: 'Warm-up: Kyrie eleison',
       key: 'do=a/b-flat/b',
       gabc: KYRIE,
+      gestures: KYRIE_LINE,
       instructions: `
 Let us begin by singing. The names of the notes are: do, la, la, la, la, sol, la. Sing the Kyrie eleison with the words.
 
@@ -141,6 +151,7 @@ Then we sing the whole phrase on one note, as we have become used to doing.`,
       title: 'Et in terra pax',
       key: 'mi=f-sharp/g/g-sharp',
       gabc: GLORIA,
+      gestures: GLORIA_LINE,
       instructions: `
 Let us finish this lesson by singing the words the angels sang as they looked down upon Jesus lying in the manger: "Et in terra pax hominibus bonae voluntatis" (and on earth peace to men of good will).
 

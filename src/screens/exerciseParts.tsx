@@ -1,5 +1,5 @@
 import { ReactNode, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import type { Exercise, Lesson } from '../exercise/exercise';
 import { describeKey, keyTonic } from '../exercise/key';
@@ -21,8 +21,12 @@ export function LessonDots({
   progress: Progress;
   onGo: (index: number) => void;
 }) {
+  // a long lesson's dots stand closer together, so they all fit the screen
+  const { width } = useWindowDimensions();
+  const n = lesson.exercises.length;
+  const gap = Math.max(2, Math.min(10, Math.floor((width - 32 - 12 * n - 4) / Math.max(1, n - 1))));
   return (
-    <View style={styles.dots}>
+    <View style={[styles.dots, { gap }]}>
       {lesson.exercises.map((e, i) => {
         const open = isUnlocked(lesson, i, progress);
         return (
@@ -185,7 +189,7 @@ export const barStyles = StyleSheet.create({
 
 const styles = StyleSheet.create({
   fit: { flex: 1, alignSelf: 'stretch', minHeight: 0, justifyContent: 'center', alignItems: 'center' },
-  dots: { flexDirection: 'row', gap: 10, alignItems: 'center', minHeight: 20 },
+  dots: { flexDirection: 'row', alignItems: 'center', minHeight: 20 },
   dot: { width: 12, height: 12, borderRadius: 6, backgroundColor: colors.line },
   dotOpen: { backgroundColor: colors.primaryTint },
   dotDone: { backgroundColor: colors.success },

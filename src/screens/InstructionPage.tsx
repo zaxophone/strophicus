@@ -3,6 +3,7 @@ import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useBookRecording } from '../audio/useBookRecording';
 import { ClefGlyph } from '../chant/ClefGlyph';
 import { ChantStaff } from '../chant/ChantStaff';
+import { TraceFigure } from '../chant/TraceFigure';
 import { parseBlock } from '../exercise/blocks';
 import type { Exercise } from '../exercise/exercise';
 import { colors } from '../ui/theme';
@@ -50,7 +51,11 @@ export function InstructionPage({ exercise, paragraphs, page, pages, finish, ton
           <Text style={styles.title}>{exercise.title}</Text>
           {paragraphs.map((paragraph, i) => {
             const block = parseBlock(paragraph);
-            return block.kind === 'staff' ? (
+            return block.kind === 'trace' ? (
+              <View key={i} style={styles.figure}>
+                <TraceFigure name={block.name} />
+              </View>
+            ) : block.kind === 'staff' ? (
               <View key={i} style={styles.figure}>
                 <ChantStaff width={figureWidth} chant={block.chant} labels={block.words ?? []} marks={[]} gestures={block.gestures} />
               </View>
