@@ -1,10 +1,11 @@
 import { PitchStabilizer } from './pitchStabilizer';
-import { detectPitch } from './yin';
+import { MAX_PERIOD, RingingFilter } from './ringing';
 
 /** Samples per audio callback; smaller means lower latency. */
 export const HOP_LENGTH = 1024;
 /** Analysis window, which must span two periods of the lowest pitch. */
 const WINDOW_LENGTH = 3072;
+const BUFFER_LENGTH = WINDOW_LENGTH + MAX_PERIOD;
 const DECIMATE = 4;
 
 // Quiet singing must not be mistaken for silence, but the quietest level worth
@@ -37,7 +38,9 @@ export interface PitchFrame {
 
 /** Audio chunks in, one stabilised pitch reading per chunk out. */
 export class PitchPipeline {
-  private window = new Float32Array(WINDOW_LENGTH);
+  /** The latest audio: the analysis window, and a little before it. */
+  private window = new Float32Array(BUFFER_LENGTH);
+  private ringing = new RingingFilter();
   private stabilizer: PitchStabilizer;
   private noiseFloor = INITIAL_NOISE_FLOOR;
 
@@ -56,10 +59,10 @@ export class PitchPipeline {
   push(chunk: Float32Array, sampleRate = this.sampleRate): PitchFrame {
     const n = Math.min(chunk.length, WINDOW_LENGTH);
     this.window.copyWithin(0, n);
-    this.window.set(chunk.subarray(chunk.length - n), WINDOW_LENGTH - n);
+    this.window.set(chunk.subarray(chunk.length - n), BUFFER_LENGTH - n);
 
     let windowEnergy = 0;
-    for (let i = 0; i < WINDOW_LENGTH; i++) windowEnergy += this.window[i] * this.window[i];
+    for (let i = MAX_PERIOD; i < BUFFER_LENGTH; i++) windowEnergy += this.window[i] * this.window[i];
     const windowLevel = Math.sqrt(windowEnergy / WINDOW_LENGTH);
     this.noiseFloor =
       windowLevel < this.noiseFloor
@@ -67,7 +70,7 @@ export class PitchPipeline {
         : this.noiseFloor + (windowLevel - this.noiseFloor) * FLOOR_RISE;
     const minRms = Math.min(MAX_LEVEL, Math.max(MIN_LEVEL, NOISE_MARGIN * this.noiseFloor));
 
-    const raw = detectPitch(this.window, sampleRate, { decimate: DECIMATE, minRms });
+    const raw = this.ringing.detect(this.window, WINDOW_LENGTH, sampleRate, { decimate: DECIMATE, minRms });
     const midi = this.stabilizer.push(raw ? raw.hz : null);
     let energy = 0;
     for (let i = 0; i < chunk.length; i++) energy += chunk[i] * chunk[i];
@@ -77,7 +80,8 @@ export class PitchPipeline {
 
   reset(): void {
     this.noiseFloor = INITIAL_NOISE_FLOOR;
-    this.window = new Float32Array(WINDOW_LENGTH);
+    this.window = new Float32Array(BUFFER_LENGTH);
+    this.ringing = new RingingFilter();
     this.stabilizer = this.makeStabilizer();
   }
 

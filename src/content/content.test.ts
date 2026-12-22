@@ -94,7 +94,7 @@ describe('Lesson 3 as transcribed from the workbook', () => {
   it('puts exercise 1 on do re mi with four bars', () => {
     const e = byId('wow-3-1');
     expect(e.labels.slice(0, 3)).toEqual(['do', 're', 'mi']);
-    expect(e.chant.notes).toHaveLength(15);
+    expect(e.chant.notes).toHaveLength(16);
     expect(e.chant.bars).toEqual([3, 6, 9, 12]);
     expect(e.offsets.slice(0, 6)).toEqual([-12, -10, -8, -8, -10, -12]);
   });
@@ -174,18 +174,18 @@ describe('rhythm in the lessons', () => {
 
   it('does not lengthen a dotted final note twice over', () => {
     expect(noteTimings(byId('wow-2-1'))[9]).toEqual({ held: 2, advance: 2, rest: false });
-    expect(noteTimings(byId('wow-3-1'))[14].held).toBe(2);
+    expect(noteTimings(byId('wow-3-1'))[15].held).toBe(2);
   });
 
   it('gives the note before a half bar one beat of sound and one beat of rest', () => {
     const timings = noteTimings(byId('wow-3-1'));
-    expect(timings).toHaveLength(15);
+    expect(timings).toHaveLength(16);
     for (const k of [2, 5, 8, 11]) {
       expect(timings[k]).toEqual({ held: 1, advance: 2, rest: true });
     }
     expect(timings[0]).toEqual({ held: 1, advance: 1, rest: false });
     // the final note is lengthened a little
-    expect(timings[14].held).toBe(2);
+    expect(timings[15].held).toBe(2);
   });
 
   it('lets the half bar cut off the second beat of a dotted note before it', () => {

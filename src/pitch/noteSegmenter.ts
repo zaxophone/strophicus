@@ -10,6 +10,8 @@ export interface SungNote {
    * sounding, though not at a steady pitch: the consonants that lead into the next syllable.
    */
   soundAfter?: number;
+  /** Frames at the end of the note in which it was only dying away, as in a room with an echo. */
+  fading?: number;
 }
 
 /** A frame is audible, not silence, when it is this many times louder than the quietest frame heard. */
@@ -58,8 +60,18 @@ const DEFAULTS: Required<NoteSegmenterOptions> = {
   minSplitFrames: 6,
 };
 
+/** A note has stopped being sung, and is only ringing on, once it is quieter than this fraction of its loudness. */
+const FADED = 0.4;
+
 /** Frames the loudness is averaged over, to steady it against jitter. */
 const SMOOTH_FRAMES = 2;
+
+/** Frames in one swing of a singer's vibrato (about five or six a second). */
+const STEP_FRAMES = 8;
+/** Semitones the average pitch must move by to be a step to another note. */
+const MIN_STEP = 0.45;
+/** Semitones the two halves of a swing may differ by; more is a slow glide, still on its way. */
+const MAX_DRIFT = 0.15;
 
 interface Run {
   values: number[];
@@ -111,6 +123,14 @@ function track(run: Run, i: number): void {
     run.valley = run.levels[i];
     run.valleyAt = i;
   }
+}
+
+const mean = (values: number[]) => values.reduce((sum, v) => sum + v, 0) / values.length;
+
+/** How far the average pitch moved from the first half of some frames to the second. */
+function drift(values: number[]): number {
+  const half = Math.floor(values.length / 2);
+  return Math.abs(mean(values.slice(half)) - mean(values.slice(0, half)));
 }
 
 function median(values: number[]): number {
@@ -209,6 +229,7 @@ export class NoteSegmenter {
         this.current.levels.push(level);
         this.candidate = null;
         this.splitOnDip();
+        this.splitOnStep();
         return;
       }
       this.extendCandidate(midi, index, level);
@@ -254,6 +275,26 @@ export class NoteSegmenter {
     this.current = newRun(run.values.slice(cut), run.levels.slice(cut), run.start + cut, true);
   }
 
+  /**
+   * Ends the current note and starts another where the voice has settled a half
+   * step away without any one frame straying far: a small step sung a little small.
+   * It goes by the average over a whole swing of vibrato, which is no step.
+   */
+  private splitOnStep(): void {
+    const run = this.current!;
+    const cut = run.values.length - STEP_FRAMES;
+    if (cut < this.o.minFrames) return;
+    const recent = run.values.slice(cut);
+    const step = Math.abs(mean(recent) - settled(run.values.slice(0, cut)));
+    if (drift(run.values.slice(Math.max(0, cut - STEP_FRAMES), cut)) > 2 * MAX_DRIFT) return;
+    if (step < MIN_STEP || drift(recent) > MAX_DRIFT) return;
+    this.done = [
+      ...this.done,
+      this.toNote(newRun(run.values.slice(0, cut), run.levels.slice(0, cut), run.start), false),
+    ];
+    this.current = newRun(recent, run.levels.slice(cut), run.start + cut);
+  }
+
   /** Held long enough, and steady rather than still gliding. */
   private isNote(values: number[]): boolean {
     const n = this.o.minFrames;
@@ -279,8 +320,12 @@ export class NoteSegmenter {
   private closeCurrent(): void {
     const run = this.current;
     if (run) {
-      // A split-off piece that ended before it held is a flicker, not a note.
-      if (!(run.fromSplit && run.values.length < this.o.minSplitFrames)) {
+      if (run.fromSplit && run.values.length < this.o.minSplitFrames) {
+        // A split-off piece that ended before it held is a flicker, not a note: it is the end of the one before.
+        const last = this.done[this.done.length - 1];
+        const frames = run.start + run.values.length - last.startFrame;
+        this.done = [...this.done.slice(0, -1), { ...last, frames, fading: this.fading(last.startFrame, frames) }];
+      } else {
         this.done = [...this.done, this.toNote(run, false)];
       }
       this.current = null;
@@ -293,6 +338,16 @@ export class NoteSegmenter {
       startFrame: run.start,
       frames: run.values.length,
       open,
+      fading: open ? 0 : this.fading(run.start, run.values.length),
     };
+  }
+
+  /** How many frames at the end of a note were much quieter than the rest of it. */
+  private fading(start: number, frames: number): number {
+    const levels = this.levels.slice(start, start + frames);
+    const quiet = FADED * median(levels);
+    let n = 0;
+    while (n < levels.length && levels[levels.length - 1 - n] < quiet) n++;
+    return n;
   }
 }

@@ -36,8 +36,11 @@ const DEFAULTS: Required<PitchStabilizerOptions> = {
   beta: 0.4,
   foldOctaves: false,
   maxLeapSemitones: 8.5,
-  anchorFrames: 90,
+  anchorFrames: 60,
 };
+
+/** Voiced frames in a row that make a sound a note, and not a blip. */
+const ANCHOR_VOICED = 5;
 
 /**
  * Semitones between a note and its 2nd, 3rd, 4th and 5th harmonics. A detector
@@ -69,6 +72,8 @@ export class PitchStabilizer {
   /** Last accepted pitch, remembered through pauses to anchor the octave. */
   private anchor: number | null = null;
   private silent = 0;
+  /** Voiced frames in a row, to tell a note from a blip. */
+  private voiced = 0;
   private last: number | null = null;
   private gap = 0;
   private octaveStreak = 0;
@@ -86,11 +91,14 @@ export class PitchStabilizer {
 
   push(hz: number | null): number | null {
     if (hz === null) {
+      this.voiced = 0;
       if (++this.silent > this.o.anchorFrames) this.anchor = null;
       if (this.ref !== null && ++this.gap > this.o.holdFrames) this.reset();
       return null;
     }
-    this.silent = 0;
+    // a blip in a long silence is not a note: it neither ends the silence nor sets the octave
+    if (++this.voiced >= ANCHOR_VOICED) this.silent = 0;
+    else this.silent++;
 
     const dt = this.o.hopSeconds * (1 + this.gap);
     this.gap = 0;
@@ -105,7 +113,8 @@ export class PitchStabilizer {
     }
 
     if (this.ref === null) {
-      this.ref = this.anchor = midi;
+      this.ref = midi;
+      if (this.anchor === null) this.anchor = midi;
       return (this.last = this.filter.filter(midi, dt));
     }
 
@@ -128,7 +137,8 @@ export class PitchStabilizer {
     }
     this.pending = null;
 
-    this.ref = this.anchor = midi;
+    this.ref = midi;
+    if (this.voiced >= ANCHOR_VOICED) this.anchor = midi;
     return (this.last = this.filter.filter(midi, dt));
   }
 

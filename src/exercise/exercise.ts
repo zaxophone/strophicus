@@ -238,6 +238,7 @@ export function timingSpec(exercise: Pick<Exercise, 'beats' | 'chant'>): TimingS
     advance: timings.map((t) => t.advance),
     held: timings.map((t) => t.held),
     rest: timings.map((t) => t.rest),
+    breath: exercise.beats.map((_, k) => exercise.chant.doubles.includes(k + 1) || exercise.chant.breaks.includes(k + 1)),
     // an episema or a tick asks for a little longer, not an exact length; a dot is exact
     atLeast: exercise.beats.map((b, k) => b === LONGER && !exercise.chant.moras.includes(k)),
   };

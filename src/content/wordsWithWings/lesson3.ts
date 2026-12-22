@@ -60,7 +60,7 @@ Give every note the same length, like steady footsteps, and choose a pace that f
       kind: 'name',
       given: 3,
       key: 'do=d',
-      gabc: '(c4) (c) (d) (e;) (e) (d) (c;) (c) (d) (d;) (d) (c) (d;) (d) (e) (d)',
+      gabc: '(c4) (c) (d) (e;) (e) (d) (c;) (c) (d) (d;) (d) (c) (d;) (d) (e) (d) (c)',
       instructions: `
 Here is a longer line. The first three notes are named for you: **do**, **re**, **mi**. Name the rest.
 
@@ -74,7 +74,7 @@ The short vertical lines divide the music into small phrases, like commas in a s
       recording: 5,
       title: 'Exercise 1: sing it',
       key: 'do=d',
-      gabc: '(c4) (c) (d) (e;) (e) (d) (c;) (c) (d) (d;) (d) (c) (d;) (d) (e) (d)',
+      gabc: '(c4) (c) (d) (e;) (e) (d) (c;) (c) (d) (d;) (d) (c) (d;) (d) (e) (d) (c)',
       instructions: `
 Sing the names you just worked out: **do re mi**, **mi re do**, and so on.
 

@@ -60,7 +60,7 @@ So now, in one breath, sing the groups that go down in the middle.`,
 /** The three short phrases of the puzzler on workbook p. 25: sung "on nu", in some order. */
 const PUZZLE: Phrase[] = [
   { n: 1, recording: 43, gabc: '(f3) (f) (g) (hih) (gf)', intro: 'Phrase A' },
-  { n: 2, recording: 44, gabc: '(f3) (f) (h;) (ihi) (hg) (f)', intro: 'Phrase B' },
+  { n: 2, recording: 44, gabc: '(f3) (f) (h) (ihi) (hg) (f)', intro: 'Phrase B' },
   { n: 3, recording: 45, gabc: '(f3) (fhg) (eg) (f)', intro: 'Phrase C' },
 ];
 
